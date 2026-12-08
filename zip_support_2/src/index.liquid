@@ -1,0 +1,19 @@
+
+<style>
+li {
+    padding-bottom: 0.25rem;
+}
+</style>
+
+<h2>Zip Archive</h2>
+
+<ul>
+{% for zip in zips %}
+    {% comment %}
+    As zips is an object, we can iterate over it and use zip[0] for the key, 
+    zip[1] as the value. 
+    {% endcomment %}
+    <li><a href="/galleries/{{zip[0] | slugify}}">{{ zip[1].file }}</a> </li>
+{% endfor %}
+</ul>
+

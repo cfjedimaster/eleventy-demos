@@ -1,0 +1,44 @@
+---
+pagination:
+    data: zips
+    size: 1
+    alias: zip
+permalink: "galleries/{{ zip | slugify }}/"
+---
+
+<style>
+table {
+    border-collapse: collapse;
+}
+
+table td {
+    border: 1px solid #ccc;
+    padding: 0.25rem 0.5rem;
+}
+</style>
+
+<h2>{{zips[zip].file}}</h2>
+
+<p>
+    Size of zip: {{ zips[zip].size }}
+</p>
+
+<h3>Contents</h3>
+<table>
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Size</td>
+            <td>Directory</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for file in zips[zip].list %}
+            <tr>
+                <td>{{ file.name }}</td>
+                <td>{{ file.size }}</td>
+                <td>{{ file.isDirectory }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

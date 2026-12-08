@@ -30,5 +30,9 @@ export default async function(eleventyConfig) {
       read: false,
 	  });
 
+    eleventyConfig.addPassthroughCopy({
+        'src/_data/zips': 'zips'
+    });
+
     eleventyConfig.setInputDirectory('src');
 };
